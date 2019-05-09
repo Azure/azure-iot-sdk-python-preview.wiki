@@ -64,6 +64,8 @@ This check, following a "Look Before You Leap" (LBYL) pattern, is a necessary di
 
 ### Naming of Callbacks
 
+Callbacks should generally have the format `on_<some_event>`, e.g. `on_publish`, `on_message_received`, `on_complete`, etc.
+
 **Note well** that the function provided as a callback to foo, `on_complete` does not contain the word "callback".
 
 **By convention the term "callback" only applies to a consumed function, NOT a provided one.**
