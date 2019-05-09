@@ -18,7 +18,7 @@ def bar():
 
     def on_complete():
         print("completed")
-    
+
     foo(callback=on_complete)
 
 if __name__ == '__main__':
@@ -53,7 +53,7 @@ def bar():
 
     def on_complete():
         print("completed")
-    
+
     foo(callback=on_complete)
 
 if __name__ == '__main__':
@@ -89,7 +89,7 @@ def bar(callback):
             callback()
         except: # noqa: E722 do not use bare 'except'
             pass
-    
+
     foo(callback=on_complete)
 
 def buzz():
@@ -114,7 +114,7 @@ class MessageBox(object):
     def __init__(self):
         self.on_message_received_handler = None
         self.messages = []
-    
+
     def add(message):
         self.messages.append(message)
         if self.on_message_received_handler:
@@ -141,3 +141,72 @@ In this example, a message of `"hello!"` is added to the `MessageBox` instance e
 As a naming convention, we use the term "handler" instead of "callback" under this model to differentiate the two approaches.
 
 All other rules and conventions that apply to parameter callbacks also apply here with handler callbacks.
+
+## Anti-pattern: Adding a handler when a callback is more appropriate
+A good rule-of-thumb is: **If you're writing a function that responds to a single user-initiated action, it should be a callback.**
+
+This pattern happens in too many APIs and should be avoided:
+
+```python
+class MessageSender(object):
+
+    def __init__(self):
+        self.on_message_sent_handler = None
+
+    def send(message):
+        # does something to send the message
+        # calls self_on_message_send_handler when the message has been sent
+```
+
+The reason that this is an anti-pattern is because this forces the calling code to have a _single_ function which handles completion of _any and all_ send operations.  If a call to `send` is added to the code, then the `on_message_sent_handler` needs to be updated to handle completion of that `send` operation (in addition to all the other `send` completions it already handles).  If many messages or many types of message can be sent, this function could become quite complex.
+
+A better pattern is to make the `on_message_sent_handler` functionality into a callback:
+```python
+class MessageSender(object):
+
+    def __init__(self):
+        pass
+
+    def send(message, callback):
+        # does something to send the message
+        # calls callback when the message has been sent
+```
+
+This way, the calling code can specify a piece of code that runs only when a single message has been sent, and that code doesn't have to worry about any other messages that might be sent.
+
+## Anti-pattern: Adding callback-like functionality to a handler
+Another good rule-of-thumb: **Don't assume that a handler is only going to be called once.**
+
+Consider this case:
+```python
+class ReconnectingSender(MessageSender):
+    """
+    Object that adds reconnect functionality to the MessageSender class.  If the connection drops, this object will re-connect using some internal retry rules.
+    """
+    def __init__(self):
+        # handler that gets called whenever the network gets connected
+        self.on_network_connected_handler = None
+
+    def connect(self):
+        # connects the network
+
+    def send(self):
+        # sends a message
+```
+
+The following code would illustrate this anti-pattern:
+```python
+class Application(object):
+    def __init__(self):
+        self.sender = ReconnectingSender()
+
+    def connect_and_send(self):
+        def on_connected():
+            # send a message after the network is connected
+            sender.send("Application Started")
+
+        self.sender.on_network_connected_handler = on_connected
+        self.sender.connect()
+```
+
+If the application writer intended the "Application Started" message to be sent once, and only once (when `connect-and-send` is called), this code does not work.  Rather, this code would send out the "Application Started" message every time the network gets connected, whether from a call to `connect_and_send` or from a re-connect that the `ReconnectingSender` object initiates as the result of a dropped connection.
