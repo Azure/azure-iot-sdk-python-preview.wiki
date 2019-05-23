@@ -14,6 +14,10 @@ This wiki will contain long-form documents related to implementation, design, an
 - [Unit-testing with asynchronous code](./unittesting_async)
 - [Unit-testing with AbstractBaseClasses](./unittesting_abc)
 - [Advanced pattern: Shared tests through inheritance](./unittesting_inheritance)
+- [Advanced pattern: Ensuring equal coverage between parallel sync/async APIs](./unittesting_abstract_testclass)
+    * Coming soon
+- [Advanced pattern: Mocking APIs that accept callbacks](./unittesting_callback_mock)
+    * Coming soon
 
 ## Maintenance Notes
 - [The Azure IoT Namespace Package (azure-iot-nspkg)](./nspkg)
