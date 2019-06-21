@@ -11,11 +11,10 @@ This wiki will contain long-form documents related to implementation, design, an
 
 ## Testing Notes
 - [Basics of unit-testing](./unittesting_basics)
+- [Examples of different test units](./unittesting_unit_examples)
 - [Unit-testing with asynchronous code](./unittesting_async)
 - [Unit-testing with AbstractBaseClasses](./unittesting_abc)
-- [Advanced pattern: Shared tests through inheritance](./unittesting_inheritance)
-- [Advanced pattern: Ensuring equal coverage between parallel sync/async APIs](./unittesting_abstract_testclass)
-    * Coming soon
+- [Advanced pattern: Shared tests via inheritance](./unittesting_inheritance)
 - [Advanced pattern: Mocking APIs that accept callbacks](./unittesting_callback_mock)
     * Coming soon
 
