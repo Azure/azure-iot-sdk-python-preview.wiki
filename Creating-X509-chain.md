@@ -20,9 +20,9 @@ There are some arguments that need to be passed while calling the script in orde
 python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd"
 ```
 
-## Usage for producing verification cert for the ca cert that was uploaded to some Hub
+## Usage for producing verification cert
 
-Depending on what sample we are trying to run the root certificate may need to be uploaded to the certificate section of the respective Hub. And after uploading this certificate a `nonce` or verification code needs to be generated. This `nonce` needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates).
+Depending on what sample we are trying to run the root/ca certificate may need to be uploaded to the certificate section of the respective Hub. And after uploading this certificate a `nonce` or verification code needs to be generated. This `nonce` needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates).
 
 #### Example usage
 ```
@@ -38,7 +38,7 @@ To make the samples or real code work there are certain conventions that need to
 
 ### IoTHub Telemetry Operations
 
-* For all IoT Hub operations the root/ca certificate must be uploaded to the IoT Hub and a proof of possession must be done in order to proceed further.
+* For all IoT Hub operations the root/ca certificate must be uploaded to the IoT Hub and a [proof of possession](#usage-for-producing-verification-cert) must be done in order to proceed further.
 * For telemetry from device , the __device id__ needs to exactly equal to the __common name__ of the device/leaf certificate. For example if my `device_id` is `accio` then the common name of the leaf/device certificate needs to be `accio` as well.
 * For telemetry from module, the __common name__ of the device certificate needs to be exactly equal to `<device_id>/<module_id>`. For example if my device_id is `expecto` and my module_id is `patronum` then the common name of the leaf/device certificate should be `expecto/patronum`
 
