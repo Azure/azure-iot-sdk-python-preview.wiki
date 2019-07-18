@@ -22,7 +22,9 @@ python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-pa
 
 ## Usage for producing verification cert
 
-Depending on what sample we are trying to run the root/ca certificate may need to be uploaded to the certificate section of the respective Hub. And after uploading this certificate a `nonce` or verification code needs to be generated. This `nonce` needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates).
+Depending on what sample we are trying to run the root/ca certificate may need to be uploaded to the certificate section of the respective Hub. And after uploading this certificate a `nonce` or verification code needs to be generated. This `nonce` needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates). 
+
+__NOTE : In the current script the verification is only produced for the root certificate.__
 
 #### Example usage
 ```
@@ -54,7 +56,9 @@ To make the samples or real code work there are certain conventions that need to
 * For any group enrollment to work the root/ca or intermediate/ca certificate must be uploaded to DPS and a [proof of possession](#usage-for-producing-verification-cert) must be done to proceed further.
 * The name of the group enrollment record does not matter and has no relation to the common name of the certificate.
 * A group enrollment can be created by utilizing 
-  * The root/ca cert or intermediate/ca cert that has been already uploaded to DPS. This is the `ca_certificate` option.
-  * Or separately uploading the intermediate certificate for a group of devices. This is the `intermediate_certificate` option.
-* In any of the above 2 cases , the sample must use the leaf/device certificate and the __registration_id__ should be equal to the common name of the device/leaf certificate.
+  * The root/ca cert or intermediate/ca cert that has been already uploaded to DPS. This is the `ca certificate` option.
+  * Or separately uploading the intermediate certificate to create the group enrollment. This is the `intermediate certificate` option.
+* In any of the above 2 cases , the __registration_id__ should be equal to the common name of the device/leaf certificate.
+  * If the root certificate has gone through proof of possession, then the device sample needs to send the chain of the __device certificate__ appended by the __intermediate certificate__ .
+  * If the intermediate certificate has gone through proof of possession, then the device sample needs to send only the __device certificate__.
 * For checking whether certificates are valid as well as checking what common names they have created with the [certlogic-decoder](https://certlogik.com/decoder/) may be used.
