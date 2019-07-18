@@ -33,8 +33,8 @@ python create_x509_chain.py "leviosa" --ca-password "hogwarts" --mode verificati
 
 To make the samples or real code work there are certain conventions that need to be kept in mind.
 * The common name of a certificate can not have any spaces within them.
-* For provisioning purposes, the common name of the device certificate needs to be exactly equal to the registration id of the individual enrollment.
+* For provisioning purposes, the __common name__ of the device certificate needs to be exactly equal to the __registration id__ of the individual enrollment.
 * For any IoT Hub cases the root certificate must be uploaded to the `certificates` section on the IoT Hub and a proof of possession must be done.
-  * For IoT Hub purposes while sending telemetry from device, the device id needs to exactly equal to the common name of the device/leaf certificate. For example if my `device_id` is `accio` then the common name of the leaf/device certificate needs to be `accio` as well.
-  * For IoT Hub purposes while sending telemetry from module, the common name of the device certificate needs to be exactly equal to `<device_id>/<module_id>`. For example if my device_id is `expecto` and my module_id is `patronum` then the common name of the leaf/device certificate should be `expecto/patronum`
+  * For IoT Hub purposes while sending telemetry from device, the __device id__ needs to exactly equal to the __common name__ of the device/leaf certificate. For example if my `device_id` is `accio` then the common name of the leaf/device certificate needs to be `accio` as well.
+  * For IoT Hub purposes while sending telemetry from module, the __common name__ of the device certificate needs to be exactly equal to `<device_id>/<module_id>`. For example if my device_id is `expecto` and my module_id is `patronum` then the common name of the leaf/device certificate should be `expecto/patronum`
 * For checking whether certificates are valid as well as checking what common names they have created with the [certlogic-decoder](https://certlogik.com/decoder/) may be used.
