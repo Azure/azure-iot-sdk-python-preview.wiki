@@ -51,7 +51,7 @@ To make the samples or real code work there are certain conventions that need to
 
 #### Group Enrollment
 
-* For any group enrollment to work the root/ca or intermediate/ca certificate must be uploaded to DPS and a proof of possession must be done to proceed further.
+* For any group enrollment to work the root/ca or intermediate/ca certificate must be uploaded to DPS and a [proof of possession](#usage-for-producing-verification-cert) must be done to proceed further.
 * The name of the group enrollment record does not matter and has no relation to the common name of the certificate.
 * A group enrollment can be created by utilizing 
   * The root/ca cert or intermediate/ca cert that has been already uploaded to DPS. This is the `ca_certificate` option.
