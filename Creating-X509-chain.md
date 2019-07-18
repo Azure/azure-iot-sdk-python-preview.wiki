@@ -31,7 +31,7 @@ python create_x509_chain.py "leviosa" --ca-password "hogwarts" --mode verificati
 
 ## Pointers for samples
 
-To make the samples or real code work there are certain conventions that needs to be kept in mind.
-For provisioning, the common name of the device certificate needs to be exactly equal to the registration id of the individual enrollment.
-For IoT Hub purposes while sending telemetry from device, the device id needs to exactly equal to the common name of the device certificate.
-For IoT Hub purposes while sending telemetry from module, the common name of the device certificate needs to be exactly equal to <device_id>/<module_id>
+To make the samples or real code work there are certain conventions that need to be kept in mind.
+* For provisioning, the common name of the device certificate needs to be exactly equal to the registration id of the individual enrollment.
+* For IoT Hub purposes while sending telemetry from device, the device id needs to exactly equal to the common name of the device certificate.
+* For IoT Hub purposes while sending telemetry from module, the common name of the device certificate needs to be exactly equal to `<device_id>/<module_id>`
