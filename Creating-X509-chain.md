@@ -20,21 +20,41 @@ There are some arguments that need to be passed while calling the script in orde
 python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd"
 ```
 
-## Usage for producing verification cert for the ca cert that was uploaded to IoT Hub
+## Usage for producing verification cert for the ca cert that was uploaded to some Hub
 
-Depending on what sample we are trying to run the root certificate may need to be uploaded to the certificate section of the IoT Hub. And after uploading this certificate a verification code needs to be generated. This verification code needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates).
+Depending on what sample we are trying to run the root certificate may need to be uploaded to the certificate section of the respective Hub. And after uploading this certificate a `nonce` or verification code needs to be generated. This `nonce` needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates).
 
 #### Example usage
 ```
 python create_x509_chain.py "leviosa" --ca-password "hogwarts" --mode verification --nonce 5D153F73D0B6054A26DE56B3CA7398D459802706C4B05883
 ```
 
-## Pointers for samples
+# Pointers for samples
 
-To make the samples or real code work there are certain conventions that need to be kept in mind.
+To make the samples or real code work there are certain conventions that need to be kept in mind. These rules are not super intuitive by nature and hence they have been mentioned here. The simple rule to keep in mind is :-
+
 * The common name of a certificate can not have any spaces within them.
-* For provisioning purposes, the __common name__ of the device certificate needs to be exactly equal to the __registration id__ of the individual enrollment.
-* For any IoT Hub cases the root certificate must be uploaded to the `certificates` section on the IoT Hub and a proof of possession must be done.
-  * For IoT Hub purposes while sending telemetry from device, the __device id__ needs to exactly equal to the __common name__ of the device/leaf certificate. For example if my `device_id` is `accio` then the common name of the leaf/device certificate needs to be `accio` as well.
-  * For IoT Hub purposes while sending telemetry from module, the __common name__ of the device certificate needs to be exactly equal to `<device_id>/<module_id>`. For example if my device_id is `expecto` and my module_id is `patronum` then the common name of the leaf/device certificate should be `expecto/patronum`
+* When using the creation script to generate a verification certificate then the common name is equal to the nonce.
+
+### IoTHub Telemetry Operations
+
+* For all IoT Hub operations the root/ca certificate must be uploaded to the IoT Hub and a proof of possession must be done in order to proceed further.
+* For telemetry from device , the __device id__ needs to exactly equal to the __common name__ of the device/leaf certificate. For example if my `device_id` is `accio` then the common name of the leaf/device certificate needs to be `accio` as well.
+* For telemetry from module, the __common name__ of the device certificate needs to be exactly equal to `<device_id>/<module_id>`. For example if my device_id is `expecto` and my module_id is `patronum` then the common name of the leaf/device certificate should be `expecto/patronum`
+
+### Provisioning Operations
+
+#### Individual Enrollment
+
+* Any individual enrollment works without any proof of possession being done. So for this purpose there is no need to actually upload any certificate or generated `nonce`
+* For provisioning purposes, the __common name__ of the device certificate needs to be exactly equal to the __registration id__ of the individual enrollment. For example if I have a leaf/device certificate with the common name of `deviceaccio` then on creation of the individual enrollment the __registration id__ will also be `deviceaccio`. There should not be any need to use any other __registration id__.
+
+#### Group Enrollment
+
+* For any group enrollment to work the root/ca or intermediate/ca certificate must be uploaded to DPS and a proof of possession must be done to proceed further.
+* The name of the group enrollment record does not matter and has no relation to the common name of the certificate.
+* A group enrollment can be created by utilizing 
+  * The root/ca cert or intermediate/ca cert that has been already uploaded to DPS. This is the `ca_certificate` option.
+  * Or separately uploading the intermediate certificate for a group of devices. This is the `intermediate_certificate` option.
+* In any of the above 2 cases , the sample must use the leaf/device certificate and the __registration_id__ should be equal to the common name of the device/leaf certificate.
 * For checking whether certificates are valid as well as checking what common names they have created with the [certlogic-decoder](https://certlogik.com/decoder/) may be used.
