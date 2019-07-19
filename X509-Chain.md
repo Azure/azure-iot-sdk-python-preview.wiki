@@ -1,4 +1,4 @@
-## Create x-509 certificate chain
+## Create X-509 certificate chain
 
 Currently we have a way to create the entire X-509 chain using a [python script](https://github.com/Azure/azure-iot-sdk-python-preview/blob/master/scripts/create_x509_chain.py) kept in the scripts folder. These certificates can be used in the X-509 samples we have in our samples directory. 
 
