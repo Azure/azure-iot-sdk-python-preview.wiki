@@ -3,7 +3,7 @@
 This wiki will contain long-form documents related to implementation, design, and motivation surrounding the Azure IoT Python codebase written by the maintainers.
 
 ## Advanced Sample Help Notes
-- [Correct use of X-509](./creating_X509_chain)
+- [Correct use of X-509](./Creating X509 chain)
 
 ## Convention Notes
 - [Use of callbacks](./callbacks)
