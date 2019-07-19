@@ -1,3 +1,5 @@
+## Create x-509 certificate chain
+
 Currently we have a way to create the entire X-509 chain using a [python script](https://github.com/Azure/azure-iot-sdk-python-preview/blob/master/scripts/create_x509_chain.py) kept in the scripts folder. These certificates can be used in the X-509 samples we have in our samples directory. 
 
 This script will create a basic X-509 chain consisting of root chain which is a CA, an intermediate certificate that is related to the root and also a CA and  and a leaf/device certificate that is related to the intermediate and a non CA .
