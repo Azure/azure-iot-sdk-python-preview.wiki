@@ -58,9 +58,9 @@ To make the samples or real code work there are certain conventions that need to
 * For any group enrollment to work the root/ca or intermediate/ca certificate must be uploaded to DPS and a [proof of possession](#usage-for-producing-verification-cert) must be done to proceed further.
 * The name of the group enrollment record does not matter and has no relation to the common name of the certificate.
 * A group enrollment can be created by utilizing 
-  * The root/ca cert or intermediate/ca cert that has been already uploaded to DPS. This is the `ca certificate` option.
-  * Or separately uploading the intermediate certificate to create the group enrollment. This is the `intermediate certificate` option.
-* In any of the above 2 cases , the __registration_id__ should be equal to the common name of the device/leaf certificate.
+  * __Option 1. `ca certificate`__ : In this option you are selecting a ca certificate from a drop down list of available certificates those have been already uploaded to DPS. The certificate of choice needs to be previously verified and uploaded and still available. 
+  * __Option 2. `intermediate certificate`__ : In this case the intermediate certificate is separately uploaded to create the group enrollment. Please remember for this is only a step for creation of group enrollment but for this option to work the root/ca had already been uploaded and verified in DPS.
+* In any of the above 2 cases , the __registration_id__ of an individual device should be equal to the common name of the corresponding device/leaf certificate.
   * If the root certificate has gone through proof of possession, then the device sample needs to send the chain of the __device certificate__ appended by the __intermediate certificate__ .
   * If the intermediate certificate has gone through proof of possession, then the device sample needs to send only the __device certificate__.
 * For checking whether certificates are valid as well as checking what common names they have created with the [certlogic-decoder](https://certlogik.com/decoder/) may be used.
