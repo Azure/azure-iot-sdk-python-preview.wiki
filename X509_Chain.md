@@ -2,11 +2,11 @@
 
 Currently we have a way to create the entire X-509 chain using a [python script](https://github.com/Azure/azure-iot-sdk-python-preview/blob/master/scripts/create_x509_chain.py) kept in the scripts folder. These certificates can be used in the X-509 samples we have in our samples directory. 
 
-This script will create a basic X-509 chain consisting of root chain which is a CA, an intermediate certificate that is related to the root and also a CA and  and a leaf/device certificate that is related to the intermediate and a non CA .
+This script will create a basic X-509 chain consisting of root chain which is a CA, an intermediate certificate that is related to the root and also a CA and  and a leaf/device certificate that is related to the intermediate and is a non CA .
 
 ## Usage for producing certificate chain
 
-There are some arguments that need to be passed while calling the script in order to create the full fledged chain :- 
+The script expects an environment variable named `OPENSSL_CONF` to be already defined in the current system. Other than these, there are some arguments that need to be passed while calling the script in order to create the full fledged chain :- 
 1. common portion of mandatory common name
    - The common name is used as a common portion for common names for all the certs. This common name is appended to the words `root`, `inter` and `device` to create 3 separate common names for the 3 certificates. 
 2. password for ca certificate
@@ -50,7 +50,7 @@ To make the samples or real code work there are certain conventions that need to
 
 #### Individual Enrollment
 
-* Any individual enrollment works without any proof of possession being done. So for this purpose there is no need to actually upload any certificate or generated `nonce`
+* Any individual enrollment works without any proof of possession being done. So for this purpose there is no need to actually upload any certificate or generate `nonce`
 * For provisioning purposes, the __common name__ of the device certificate needs to be exactly equal to the __registration id__ of the individual enrollment. For example if I have a leaf/device certificate with the common name of `deviceaccio` then on creation of the individual enrollment the __registration id__ will also be `deviceaccio`. There should not be any need to use any other __registration id__.
 
 #### Group Enrollment
