@@ -26,11 +26,15 @@ python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-pa
 
 Depending on what sample we are trying to run the root/ca certificate may need to be uploaded to the certificate section of the respective Hub. And after uploading this certificate a `nonce` or verification code needs to be generated. This `nonce` needs to be further used to generate a verification certificate. This verification certificate needs to be uploaded to prove that we actually possess the certificate. More detailed steps can be found [here](https://docs.microsoft.com/en-us/azure/iot-dps/how-to-verify-certificates). 
 
-__NOTE : In the current script the verification is only produced for the root certificate.__
-
-#### Example usage
+#### Example usage for root verification
+The default verification is done for root. The argument named `root-verify` need not be entered as by default this is `True`.
 ```
 python create_x509_chain.py "leviosa" --ca-password "hogwarts" --mode verification --nonce 5D153F73D0B6054A26DE56B3CA7398D459802706C4B05883
+```
+#### Example usage for intermediate verification
+For any other type of verification there is another argument named `root-verify` which should be `False`.
+```
+ python create_x509_chain.py "locomotor" --intermediate-password "hogwartsi" --mode verification --root-verify False --nonce E0EEED4F26506B4868BFA3B233B5A7DFB48A745DB0D3E8BC
 ```
 
 # Pointers for samples
