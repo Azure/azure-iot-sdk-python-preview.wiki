@@ -9,17 +9,30 @@ This script will create a basic X-509 chain consisting of root chain which is a 
 The script expects an environment variable named `OPENSSL_CONF` to be already defined in the current system. Other than these, there are some arguments that need to be passed while calling the script in order to create the full fledged chain :- 
 1. common portion of mandatory common name
    - The common name is used as a common portion for common names for all the certs. This common name is appended to the words `root`, `inter` and `device` to create 3 separate common names for the 3 certificates. 
-2. password for ca certificate
+2. __Required__ password for ca certificate
    - Used to create the private key of the root certificate.
-3. password for intermediate certificate
+3. __Required__ password for intermediate certificate
    - Used to create the private key of the intermediate certificate.
-4. password for device or leaf certificate
+4. __Required__ password for device or leaf certificate
    - Used to create the private key of the leaf/device certificate.
+5. __Optional__ number of leaf devices applicable
+   - Used to create equal number of device certificates. 
+   - If not provided the default device count will be `1`.
+6. __Optional__ number of days for expiry
+   - Used to create duration for certificates
+   - if not provided `root` will have `10 years`, `intermediate` will have `1 year` and any `leaf` will have `1 month`.
 
-#### Example usage
+#### Example usages
+
+##### Default usage for a chain with 1 leaf certificate
 
 ```
 python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd"
+```
+
+##### Usage for a chain with 3 leaf certificates
+```
+python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd" --device-count "3"
 ```
 
 ## Usage for producing verification cert
